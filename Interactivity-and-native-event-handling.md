@@ -31,5 +31,3 @@ class SomeElement extends Slim {
   }
 }
 ```
-
-# Callback binding
