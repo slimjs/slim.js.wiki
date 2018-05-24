@@ -1,5 +1,3 @@
-# Component Lifecycle
-
 A Slim.js custom element has a rich lifecycle so a developer can insert code hooks on demand.
 
 ### Lifecycle hooks
