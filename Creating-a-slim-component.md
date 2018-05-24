@@ -1,4 +1,3 @@
-# Creating a slim.js component
 ### Class hirearhcy
 **Slim** ⇐ HTMLElement ⇐ Element ⇐ Node ⇐ EventTarget
 ### Slim::tag(), @tag, @template
