@@ -30,15 +30,23 @@ Bindings are not exclusive for 1st level children. Any element declared in a tem
 > this means that all values are to be converted to DOMString on an element's attribute. The element's property, though, will receive 
 > the actual value. This way the PAP bindings allows passing complex objects to children via binding.
 
-If a Slim element is not nested in any other Slim element and still requires binding a property to an attribute, it is done using the @attribute decorator.
+If a Slim element is not nested in any other Slim element and still requires binding a property to an attribute, it should be declared explicitly, as the example shows.
 ```javascript
 import {Slim} from 'slim-js'
 import {tag, attribute} from 'slim-js/Decorators'
 
 @tag('some-element')
+@template('<child-element bind:target-property="sourceProperty"></child-element>')
 class extends Slim {
-  @attribute
-  myProperty // bounds to my-property attribute automatically.
+
+  // native API
+  static get observedAttributes () {
+    return ['source-property'];
+  }
+
+  get autoBoundAttributes() {
+     return ['source-property']; // will be mapped to "sourceProperty"
+  }
 }
 ```
 
