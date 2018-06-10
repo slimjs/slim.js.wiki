@@ -36,4 +36,4 @@ Slim.customDirective(
 ```
 In this way, the developer managed to create an extension to slim that is reusable for all elements, native or custom.
 
-Any non-falsy result from the matcher function will be passed to the execution function. The built-in slim directives (i.e. bind:X) are using regular expressions, and the matched result is being passed into the execution function that creates the binding.
+Any non-falsy result from the matcher function will be passed to the execution function. All the built-in slim directives (i.e. bind:X and s:repeat) are built on top of this API
