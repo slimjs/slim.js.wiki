@@ -51,18 +51,19 @@ class extends Slim {
 ```
 
 ### Text nodes binding
-Text nodes can also contain bindings to properties defined in their *bound parent* (The element declaring the binding in it's template).
-In order to apply text-node bindings, the developer must explicitly request it using the reserved *bind* keyword attribute.
+Text nodes can also contain bindings to properties defined in their *bound parent* (The element declaring the binding in it's template). During the template construction, text nodes are analyzed automatically and binding occurs when needed.
 For example:
 ```javascript
 @tag("my-tag")
-@template("<div bind>Hello, {{myName}}!</div>")
+@template("<div>Hello, {{myName}}!</div>")
 class MyTag extends Slim {
   onBeforeCreated() {
     this.myName = "Custom Elements Developer"
   }
 }
 ```
+
+###### How does this work?
 A custom getter/setter with the key *myName* will be created on MyTag's instance, thus any changes in the value will invoke an update chain of events.
 
 Property to Text bindings should best be used on leaf nodes (avoid nodes with children) and the developer must explicitly add *bind* attribute on the leaf node. The requirement for explicit `bind` attribute leverages fast template traversing and avoids scanning irrelevant text nodes for binding that do not exists.
@@ -95,7 +96,7 @@ A method-wrapped PAP binding can contain multiple source properties, for each of
 A developer can use dot-notation in order to deeply search within an object or array.
 For example:
 ```html
-<div bind>Hello, {{user.name}}, your role is {{getUserRole(user)}}</div>
+<div>Hello, {{user.name}}, your role is {{getUserRole(user)}}</div>
 <div bind:prop="someFunction(user.name)"></div>
 <ul bind:attr="user.name"></ul>
 ```
