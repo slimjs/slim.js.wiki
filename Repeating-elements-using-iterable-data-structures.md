@@ -6,7 +6,7 @@ For example:
 @tag("my-tag")
 @template(`
 <ul>
-  <li s:repeat="items as item" bind>{{item}}</li>
+  <li s:repeat="items as item">{{item}}</li>
 </ul>
 `)
 class MyTag extends Slim {
