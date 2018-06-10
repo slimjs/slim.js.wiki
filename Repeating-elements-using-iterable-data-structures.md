@@ -10,7 +10,8 @@ For example:
 </ul>
 `)
 class MyTag extends Slim {
-  onBeforeCreated() {
+  constructor () {
+    super()
     this.items = ["Banana", "Orange", "Apple"]
   }
 }
