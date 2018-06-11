@@ -1,4 +1,4 @@
-# Interactivity
+# DOM Events
 All native HTMLElement events are supported via reserved attributes, omitting the "on" prefix.
 A Slim element can add event listeners via template. Example
 ```html
@@ -33,3 +33,26 @@ class SomeElement extends Slim {
 ```
 
 [List of supported events](https://github.com/slimjs/slim.js/blob/master/src/Slim.js#L518)
+
+# Callback triggering
+
+A Slim element, scoped in another Slim element, can invoke parent's callbacks when provided. For example, a `<menu-item>` element triggers a selected callback when needed. The parent does not need to know what invokes the selection (keyboard event, mouse event or touch event). It simply provides an access to a callback invocation.
+
+Assuming the parent element implements a `handleMenuItemSelected` function, given the following template
+```html
+<div class="menu">
+  <menu-item on-select="handleMenuItemSelected" ... ></menu-item>
+</div>
+```
+The `<menu-item>` instance can trigger it by calling `Slim::callAttribute` function.
+Example:
+```js
+class MenuItem extends Slim {
+
+  onAdded () {
+    this.addEventListener('click', () => {
+      this.callAttribute('on-select', someImportantData);
+    });
+  }
+
+}
