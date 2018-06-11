@@ -31,3 +31,5 @@ class SomeElement extends Slim {
   }
 }
 ```
+
+[List of supported events](https://github.com/slimjs/slim.js/blob/master/src/Slim.js#L518)
