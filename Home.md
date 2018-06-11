@@ -51,7 +51,7 @@ Slim.tag(
 ## Tools free
 - add Slim.js to your project and your'e good to go
 
-# Documentation
+# Website
 - [Developer's Guide](http://slimjs.com)
 
 The documentation site is built with Slim.js. Check out the source code, it's easy.
